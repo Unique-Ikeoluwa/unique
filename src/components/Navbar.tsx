@@ -1,16 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon, Menu, X } from "lucide-react";
+import Image from "next/image";
 
 const links = ["About", "Skills", "Projects", "Contact"];
+const linkIds: Record<string, string> = {
+  About: "about",
+  Skills: "skills",
+  Projects: "projects",
+  Contact: "contact",
+};
 
 export default function Navbar() {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -19,26 +27,48 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close menu on outside click
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handler = (e: MouseEvent) => {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
+        setMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [menuOpen]);
+
   const handleNav = (section: string) => {
     setMenuOpen(false);
-    document.getElementById(section.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
+    document.getElementById(linkIds[section] ?? section.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
     <header
+      ref={menuRef}
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm border-b border-slate-200/50 dark:border-slate-700/50"
+          ? "bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm border-slate-200/50 dark:border-slate-700/50"
           : "bg-transparent"
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a
-          href="#about"
-          className="text-xl font-bold tracking-tight text-indigo-600 dark:text-indigo-400"
-          onClick={(e) => { e.preventDefault(); handleNav("about"); }}
+          href="#hero"
+          onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}
+          className="flex items-center"
         >
-          Unique<span className="text-slate-800 dark:text-white">.</span>
+          <span className="rounded-lg px-1 py-0.5 dark:bg-white/90 transition-colors duration-300">
+            <Image
+              src="/logo-light.png"
+              alt="Unique logo"
+              width={120}
+              height={36}
+              className="h-8 w-auto object-contain [mix-blend-mode:multiply]"
+              priority
+            />
+          </span>
         </a>
 
         {/* Desktop links */}
@@ -56,7 +86,6 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          {/* Theme toggle */}
           {mounted && (
             <button
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
@@ -67,7 +96,6 @@ export default function Navbar() {
             </button>
           )}
 
-          {/* Mobile hamburger */}
           <button
             className="md:hidden rounded-full p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             onClick={() => setMenuOpen(!menuOpen)}

@@ -7,30 +7,53 @@ const skillGroups = [
     category: "Frontend",
     color: "indigo",
     skills: [
-      { name: "React / Next.js", level: 92 },
-      { name: "TypeScript", level: 88 },
-      { name: "Tailwind CSS", level: 95 },
-      { name: "HTML & CSS", level: 97 },
+      { name: "React / Next.js", level: 99 },
+      { name: "TypeScript", level: 96 },
+      { name: "JavaScript", level: 98 },
+      { name: "Tailwind CSS", level: 100 },
+      { name: "HTML5 & CSS3", level: 100 },
     ],
   },
   {
-    category: "Tools & Design",
+    category: "WEB3",
     color: "violet",
     skills: [
-      { name: "Figma", level: 85 },
-      { name: "Git & GitHub", level: 90 },
-      { name: "Framer Motion", level: 80 },
-      { name: "Responsive Design", level: 93 },
+      { name: "Solidity", level: 95 },
+      { name: "Cairo", level: 90 },
+      { name: "Rust", level: 80 },
+      { name: "Ethers.js & Web3.js", level: 94 },
+      { name: "Wallet Connect", level: 96 },
     ],
   },
   {
-    category: "Backend & Others",
+    category: "Backend",
+    color: "purple",
+    skills: [
+      { name: "Node.js", level: 98 },
+      { name: "REST APIs", level: 99 },
+      { name: "PostgreSQL", level: 96 },
+      { name: "Express", level: 95 },
+      { name: "Nestjs", level: 95 },
+    ],
+  },
+  {
+    category: "Tools",
+    color: "fuchsia",
+    skills: [
+      { name: "Git & GitHub", level: 99 },
+      { name: "Vercel/Netlify", level: 98 },
+      { name: "Postman", level: 90 },
+      { name: "Figma", level: 96 }
+    ],
+  },
+  {
+    category: "Others",
     color: "pink",
     skills: [
-      { name: "Node.js", level: 75 },
-      { name: "REST APIs", level: 82 },
-      { name: "PostgreSQL", level: 70 },
-      { name: "Docker", level: 65 },
+      { name: "Zustand", level: 95 },
+      { name: "Context API", level: 90 },
+      { name: "Rainbow kit", level: 90 },
+      { name: "Docker", level: 93 }
     ],
   },
 ];
@@ -38,12 +61,16 @@ const skillGroups = [
 const colorMap: Record<string, string> = {
   indigo: "bg-indigo-500",
   violet: "bg-violet-500",
+  purple: "bg-purple-500",
+  fuchsia: "bg-fuchsia-500",
   pink: "bg-pink-500",
 };
 
 const badgeColorMap: Record<string, string> = {
   indigo: "bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800",
   violet: "bg-violet-50 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800",
+  purple: "bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800",
+  fuchsia: "bg-fuchsia-50 dark:bg-fuchsia-950/50 text-fuchsia-700 dark:text-fuchsia-300 border-fuchsia-200 dark:border-fuchsia-800",
   pink: "bg-pink-50 dark:bg-pink-950/50 text-pink-700 dark:text-pink-300 border-pink-200 dark:border-pink-800",
 };
 
@@ -65,8 +92,8 @@ export default function Skills() {
             Skills &amp; Technologies
           </h2>
           <p className="mt-4 mx-auto max-w-xl text-slate-500 dark:text-slate-400">
-            A snapshot of my technical toolkit — continuously expanding as I explore
-            new tools and frameworks.
+            A snapshot of my skills, technical toolkit, and my level of expertise
+            across the technologies I work with.
           </p>
         </motion.div>
 

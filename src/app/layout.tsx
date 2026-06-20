@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Unique Ikeoluwa — Frontend Developer",
+  title: "Unique Ikeoluwa | Software Developer",
   description:
-    "Portfolio of Unique Ikeoluwa, a frontend developer specialising in React, Next.js and thoughtful UI design.",
+    "Portfolio of Unique Ikeoluwa, a passionate Software and Blockchain Developer that builds modern, responsive, and user-friendly web applications.",
 };
 
 export default function RootLayout({
